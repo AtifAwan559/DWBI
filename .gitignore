@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*-shm
+*-wal
+
+# Raw datasets
+/*.zip
+data/
+dataset/
+datasets/
+raw_data/
+processed_data/
+
+# Generated Power BI exports
+/powerbi/exported_views/
+
+# Environment secrets
+.env
+!.env.example
+
+# Virtual environments
+.venv/
+venv/

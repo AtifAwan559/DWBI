@@ -1,0 +1,100 @@
+// ==============================================================================
+// AUTOMOTIVE SAFETY INTELLIGENCE DATA WAREHOUSE - POWER BI DAX MEASURES
+// ==============================================================================
+
+// --- CORE KPIS ---
+Total Complaints = COUNTROWS('Fact_Complaints')
+
+Total Recalls = DISTINCTCOUNT('Fact_Recalls'[campno])
+
+Total Investigations = DISTINCTCOUNT('Fact_Investigations'[nvs_id])
+
+Total Communications = COUNTROWS('Fact_Communications')
+
+// Deduplicated by recall campaign to prevent multi-model vehicle row inflation:
+Total Units Recalled = 
+SUMX(
+    VALUES('Fact_Recalls'[campno]),
+    CALCULATE(MAX('Fact_Recalls'[potentially_affected]))
+)
+
+Total Crashes Reported = SUM('Fact_Complaints'[crash_flag])
+
+Total Fires Reported = SUM('Fact_Complaints'[fire_flag])
+
+Total Injuries Reported = SUM('Fact_Complaints'[injured_count])
+
+Total Fatalities Reported = SUM('Fact_Complaints'[death_count])
+
+// --- SEVERITY & RATIO MEASURES (Complaint-Reported Field Incident Proportions) ---
+// Note: Measures report percentage of submitted complaint records exhibiting event, NOT mechanical failure rates.
+Complaint Crash Incidence % = 
+DIVIDE(
+    [Total Crashes Reported],
+    [Total Complaints],
+    0
+)
+
+Fire Rate % = 
+DIVIDE(
+    [Total Fires Reported],
+    [Total Complaints],
+    0
+)
+
+Injury Rate % = 
+DIVIDE(
+    [Total Injuries Reported],
+    [Total Complaints],
+    0
+)
+
+// --- REGULATORY & EARLY WARNING MEASURES ---
+Active Investigations = 
+CALCULATE(
+    DISTINCTCOUNT('Fact_Investigations'[nvs_id]),
+    'Fact_Investigations'[status] = "OPEN"
+)
+
+Linked Investigations = DISTINCTCOUNT('Bridge_InvestigationRecall'[nvs_id])
+
+Average Investigation Duration (Days) = AVERAGE('Fact_Investigations'[duration_days])
+
+Distinct TSBs = DISTINCTCOUNT('Fact_Communications'[tsb_id])
+
+Urgent Safety Advisories = 
+CALCULATE(
+    DISTINCTCOUNT('Fact_Recalls'[campno]),
+    'Fact_Recalls'[do_not_drive_flag] = 1 || 'Fact_Recalls'[park_outside_flag] = 1
+)
+
+Do Not Drive Campaigns = 
+CALCULATE(
+    DISTINCTCOUNT('Fact_Recalls'[campno]),
+    'Fact_Recalls'[do_not_drive_flag] = 1
+)
+
+Park Outside Campaigns = 
+CALCULATE(
+    DISTINCTCOUNT('Fact_Recalls'[campno]),
+    'Fact_Recalls'[park_outside_flag] = 1
+)
+
+Recall Completion Rate % = 
+DIVIDE(
+    SUM('Fact_Recall_Quarterly'[units_remedied]),
+    SUM('Fact_Recall_Quarterly'[units_affected]),
+    0
+)
+
+// --- STATISTICAL ANOMALY FLAGS ---
+High Severity Anomaly Flag = 
+IF(
+    [Total Crashes Reported] >= 10 && [Total Recalls] = 0,
+    "CRITICAL CLUSTER - NO RECALL ON FILE",
+    IF(
+        [Complaint Crash Incidence %] >= 0.20 && [Total Complaints] >= 20,
+        "HIGH SEVERITY SIGNAL",
+        "NORMAL FIELD ACTIVITY"
+    )
+)
