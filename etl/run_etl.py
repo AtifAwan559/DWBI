@@ -203,4 +203,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import os
+    if os.getenv('WAREHOUSE_PROFILE', 'pakistan').lower() == 'us':
+        main()
+    else:
+        from pakistan.run import main as pakistan_main
+        pakistan_main()

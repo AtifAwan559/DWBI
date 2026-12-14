@@ -18,7 +18,9 @@ class TestAutomotiveSafetyDW(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.conn, cls.backend = get_connection()
+        if not config.SQLITE_DB_PATH.exists():
+            raise unittest.SkipTest('Legacy US warehouse is not installed; Pakistan tests cover the active project.')
+        cls.conn, cls.backend = get_connection(read_only=True)
         cls.cur = cls.conn.cursor()
 
     @classmethod

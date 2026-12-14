@@ -1,0 +1,104 @@
+[
+  {
+    "id": "pama",
+    "title": "PAMA",
+    "resource_id": "de7c7e5e-04f9-45fb-97c9-6903cf8c0fb4",
+    "url": "https://opendata.com.pk/dataset/d6214527-3fbe-44f8-b36e-1683009fe189/resource/de7c7e5e-04f9-45fb-97c9-6903cf8c0fb4/download/pama.xlsx",
+    "publisher_url": "https://pama.org.pk/",
+    "license": "Creative Commons Attribution",
+    "notes": "This dataset contains monthly and annual data on vehicle production and sales in Pakistan, sourced from the Pakistan Automotive Manufacturers Association (PAMA). Covering the period from July\u202f2007 to June\u202f2024 (and earlier in on-site archives), it includes breakdowns for various vehicle categories\u2014passenger cars, trucks, buses, jeeps/pick\u2011ups, motorcycles, and three\u2011wheelers. The data encompasses both production volumes and domestic sales figures, enabling analysis of automotive industry trends, market performance, and the impact of economic policies. It is regularly updated by PAMA as the central statistical authority for Pakistan\u2019s auto sector",
+    "page": "https://opendata.com.pk/dataset/pama",
+    "kind": "ckan"
+  },
+  {
+    "id": "pakistan-used-cars",
+    "title": "Pakistan Used Cars",
+    "resource_id": "7564b6fc-d75a-4a09-b109-5439a6cbaae7",
+    "url": "https://opendata.com.pk/dataset/8db25f57-edc5-41ee-9e37-4c3036d17929/resource/7564b6fc-d75a-4a09-b109-5439a6cbaae7/download/olx_car_data_csv.csv",
+    "publisher_url": "https://www.kaggle.com/karimali/used-cars-data-pakistan",
+    "license": "Not specified by portal",
+    "notes": "This data is regarding the used cars and their prices in Pakistan. It was scrapped from the different car-selling websites for research purposes. ",
+    "page": "https://opendata.com.pk/dataset/pakistan-used-cars",
+    "kind": "ckan"
+  },
+  {
+    "id": "cars-with-various-details-of-a-vehicle-from-entire-pakistan-region",
+    "title": "Cars with various details of a vehicle from entire Pakistan region",
+    "resource_id": "c7b935c7-0a5f-4ca5-bd0f-509115235ce8",
+    "url": "https://opendata.com.pk/dataset/848f3635-c9ad-47ae-806e-63265bdd5802/resource/c7b935c7-0a5f-4ca5-bd0f-509115235ce8/download/cars-detail-from-pakistan.csv",
+    "publisher_url": "https://www.kaggle.com/datasets/qayraiseali/dataset-of-cars-detail-from-pakistan",
+    "license": "Not specified by portal",
+    "notes": "Cars with various details of a vehicle from entire Pakistan region",
+    "page": "https://opendata.com.pk/dataset/cars-with-various-details-of-a-vehicle-from-entire-pakistan-region",
+    "kind": "ckan"
+  },
+  {
+    "id": "pakistan-car-reviews",
+    "title": "Pakistan Car Reviews",
+    "resource_id": "5d9e485e-ba14-4ad5-adcd-0f546f883a44",
+    "url": "https://opendata.com.pk/dataset/c869da0b-633b-43e7-8c67-f73d592724f1/resource/5d9e485e-ba14-4ad5-adcd-0f546f883a44/download/pakistan-car-reviews.csv",
+    "publisher_url": "https://www.kaggle.com/zusmani/pakistan-car-reviews",
+    "license": "Open Data Commons Open Database License (ODbL)",
+    "notes": "The dataset contains 2800+ recent reviews of car models in Pakistan. All ratings are on a 1 to 5 scale about comfort, fuel economy, style, value for money and performance. This dataset is intended to help carmakers, buyers and startups.",
+    "page": "https://opendata.com.pk/dataset/pakistan-car-reviews",
+    "kind": "ckan"
+  },
+  {
+    "id": "motor-vehicles-registered-by-type-division-and-district-the-punjab-uptil-2021",
+    "title": "Motor Vehicles Registered by Type, Division and  District, The Punjab Uptil 2021",
+    "resource_id": "57f62812-8c26-476b-850b-b458a8df8e1b",
+    "url": "https://opendata.com.pk/dataset/74da40cc-49c3-4225-8027-d02810cbe134/resource/57f62812-8c26-476b-850b-b458a8df8e1b/download/motor-vehicles-registered-by-type-division-and-district-the-punjab-uptil-2021.csv",
+    "publisher_url": "https://bos.gop.pk/publicationreports",
+    "license": "Not specified by portal",
+    "notes": "Motor Vehicles Registered by Type, Division and  District, The Punjab Uptil 2021",
+    "page": "https://opendata.com.pk/dataset/motor-vehicles-registered-by-type-division-and-district-the-punjab-uptil-2021",
+    "kind": "ckan"
+  },
+  {
+    "id": "punjab-accident-and-casualties",
+    "title": "Punjab Accident and Casualties",
+    "resource_id": "c0932eb1-0048-4809-93b9-ab34fc7f2c98",
+    "url": "https://opendata.com.pk/dataset/b4944b5b-3f16-4a16-b5d6-936306acb086/resource/c0932eb1-0048-4809-93b9-ab34fc7f2c98/download/accidents-district-wise-punjab.xlsx",
+    "publisher_url": "http://bos.gop.pk/developmentstat ",
+    "license": "Creative Commons Attribution",
+    "notes": "Showing and analyzing the data of accidents and casualties of Punjab district wise of 2011and 2019. Other factors such a population, motor vehicles registered, road length, and area are taken into account.",
+    "page": "https://opendata.com.pk/dataset/punjab-accident-and-casualties",
+    "kind": "ckan"
+  },
+  {
+    "id": "traffic-accidents-in-pakistan-last-11-years",
+    "title": "Traffic Accidents in Pakistan Last 11 Years",
+    "resource_id": "386068bf-a12c-4c25-91f8-f5a7111e4a50",
+    "url": "https://opendata.com.pk/dataset/9793fc84-19f7-4555-8369-23b8573b1fa6/resource/386068bf-a12c-4c25-91f8-f5a7111e4a50/download/traffic-accidents-in-pakistan.csv",
+    "publisher_url": "https://www.kaggle.com/datasets/mfaisalqureshi/pakistan-traffic-accident-dataset?resource=download",
+    "license": "Not specified by portal",
+    "notes": "Traffic Accidents in Pakistan Last 11 Years",
+    "page": "https://opendata.com.pk/dataset/traffic-accidents-in-pakistan-last-11-years",
+    "kind": "ckan"
+  },
+  {
+    "id": "pbs-annual",
+    "title": "PBS Traffic Accidents Annual",
+    "url": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/Traffic-Accident-Yearly.pdf",
+    "page": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/Traffic-Accident-Yearly.pdf",
+    "license": "Public statistical publication; no explicit license verified",
+    "kind": "pdf"
+  },
+  {
+    "id": "rescue-punjab",
+    "title": "Rescue 1122 cumulative district performance",
+    "url": "https://www.rescue.gov.pk/performance.aspx",
+    "page": "https://www.rescue.gov.pk/performance.aspx",
+    "license": "Public report; no explicit license verified",
+    "kind": "html"
+  },
+  {
+    "id": "pama-official",
+    "title": "PAMA official historical monthly production and sales 2007-2026",
+    "kind": "xlsx",
+    "url": "https://pama.org.pk/wp-content/uploads/2026/08/five-years-12.xlsx",
+    "page": "https://pama.org.pk/monthly-production-sales-of-vehicles/",
+    "license": "Official public download; no explicit reuse license verified",
+    "notes": "Primary workbook supersedes republished PAMA CKAN table for analytical facts."
+  }
+]

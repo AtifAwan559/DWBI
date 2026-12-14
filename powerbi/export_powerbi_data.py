@@ -100,4 +100,9 @@ def export_powerbi_datasets(
 
 
 if __name__ == "__main__":
-    export_powerbi_datasets()
+    import os
+    if os.getenv('WAREHOUSE_PROFILE', 'pakistan').lower() == 'us':
+        export_powerbi_datasets()
+    else:
+        from pakistan.export import export
+        print(json.dumps(export(), indent=2))

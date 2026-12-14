@@ -1,0 +1,23 @@
+{
+  "integrity": "ok",
+  "foreign_key_orphans": 0,
+  "duplicate_market_grains": 0,
+  "market_subtotal_checks": 2016,
+  "counts": {
+    "Fact_Market": 18840,
+    "Fact_Listings": 38415,
+    "Fact_Reviews": 2808,
+    "Fact_Accidents": 138,
+    "Fact_Registrations": 460,
+    "Fact_District_Indicators": 280,
+    "Fact_Rescue_Snapshot": 37
+  },
+  "canonical_accident_rows": 86,
+  "issues_by_type": {
+    "duplicate_listing_content": 6031,
+    "missing_price": 917,
+    "missing_vehicle_identity": 702,
+    "review_boilerplate": 1403,
+    "source_arithmetic_mismatch": 2
+  }
+}
