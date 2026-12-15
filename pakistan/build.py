@@ -360,6 +360,16 @@ def load_listings(loader):
                 content_hash=digest,
             )
 
+            listing_key = loader.conn.execute(
+                "SELECT listing_key FROM Fact_Listings WHERE source_key=? AND source_row=?",
+                (source, raw_id),
+            ).fetchone()[0]
+            for feature in sorted({clean(row.get(f"Feature_{i}")) for i in range(1, 17)} - {""}):
+                loader.conn.execute(
+                    "INSERT INTO Listing_Features(listing_key,feature) VALUES (?,?)",
+                    (listing_key, feature),
+                )
+
 
 def load_reviews(loader):
     source = "pakistan-car-reviews"
@@ -679,7 +689,14 @@ def build(target=DB):
         ]:
             print(getattr(fn, "__name__", "loader"), flush=True)
             fn(loader)
+        from pakistan.scenarios import generate
+
+        from pakistan.evidence import extract
+
+        extract(conn)
+        scenarios = generate(conn)
         report = validate(conn)
+        report["synthetic_scenarios"] = scenarios
         loader.insert(
             "ETL_Execution_Log",
             run_id=str(uuid.uuid4()),

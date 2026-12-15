@@ -19,5 +19,13 @@
     "missing_vehicle_identity": 702,
     "review_boilerplate": 1403,
     "source_arithmetic_mismatch": 2
+  },
+  "synthetic_scenarios": {
+    "rows": 10000,
+    "seed": 20261215,
+    "method": "pbs-severity-v2; seed=20261215; faults uniform; profiles independent; see Scenario_Calibration",
+    "included_in_observed_fact_counts": false,
+    "calibration_accident_key": 74,
+    "fatal_probability": 0.4335335335335335
   }
 }

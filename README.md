@@ -120,3 +120,11 @@ WAREHOUSE_PROFILE=us .venv/bin/python etl/run_etl.py
 ```
 
 The US warehouse and NHTSA archives are not installed here. Its documentation is preserved in `docs/legacy_us_readme.md` and `docs/legacy_us_project_status.md`; older NHTSA reports and handover documents describe that legacy dataset, not this Pakistan build. US fixture tests remain runnable, while unavailable US live-database tests are explicitly skipped.
+
+### Vehicle features, prices and simulated mechanical-fault scenarios
+
+The **Synthetic safety scenarios** dashboard workspace connects real Pakistan listing profiles and advertised features to **10,000 explicitly synthetic** fault/severity scenarios. This is an academic demonstration of the intended vehicle-safety warehouse, not evidence that the referenced cars crashed. Official accident totals remain separate. Full provenance and assumptions: [model documentation](docs/pakistan_model.md#synthetic-vehicle-safety-teaching-layer).
+
+Dataset: `data/pakistan/exports/vw_synthetic_vehicle_safety.csv`. Rebuild with `python -m pakistan.run --offline`; refresh the downloadable archive with `python -m pakistan.bundle`.
+
+Scenario severity now uses the internally consistent PBS FY2021–22 fatal/nonfatal mix, with a source-linked calibration table. Owner-review topic excerpts are also available for inspection. Mechanical faults and vehicle–crash links remain simulated; this is historical decision support, not a real-time crash feed.

@@ -107,3 +107,40 @@ CREATE VIEW vw_national_fiscal_context AS
  SELECT a.fiscal_year,a.year,a.accidents,a.killed,a.injured,m.sales_units,m.production_units,m.sales_months
  FROM vw_accidents a LEFT JOIN market m ON m.fy_start=a.year
  WHERE a.region='Pakistan';
+
+-- Advertised features are source claims; absence is not evidence of absence.
+CREATE TABLE Listing_Features (
+ listing_key INTEGER NOT NULL REFERENCES Fact_Listings,
+ feature TEXT NOT NULL, provenance TEXT NOT NULL DEFAULT 'source_listing_claim',
+ PRIMARY KEY(listing_key,feature)
+);
+CREATE TABLE Synthetic_Crash_Scenarios (
+ scenario_id TEXT PRIMARY KEY,
+ listing_key INTEGER NOT NULL REFERENCES Fact_Listings,
+ mechanical_fault TEXT NOT NULL, severity TEXT NOT NULL,
+ is_synthetic INTEGER NOT NULL CHECK(is_synthetic=1),
+ generation_method TEXT NOT NULL
+);
+CREATE VIEW vw_synthetic_vehicle_safety AS
+ SELECT s.*,l.make,l.model,l.model_year,l.asking_price_pkr AS reference_asking_price_pkr,
+ l.mileage_km,l.fuel,l.transmission,l.engine_cc,l.source_key,l.source_row,
+ 'Historical listing asking price; not crashed vehicle value' AS price_provenance,
+ 'Generated fault and severity; profile reference is not an observed crash link' AS linkage_provenance,
+ (SELECT group_concat(feature, '; ') FROM Listing_Features f WHERE f.listing_key=l.listing_key) AS advertised_features
+ FROM Synthetic_Crash_Scenarios s JOIN vw_listings l USING(listing_key);
+CREATE TABLE Review_Topic_Evidence (
+ review_key INTEGER NOT NULL REFERENCES Fact_Reviews,
+ topic TEXT NOT NULL, excerpt TEXT NOT NULL, extraction_method TEXT NOT NULL,
+ PRIMARY KEY(review_key,topic)
+);
+CREATE VIEW vw_review_topic_evidence AS
+ SELECT e.*,v.make,v.model,v.model_year,r.source_key,r.source_row,
+ s.source_url, 'Owner statement; not verified mechanical failure or crash evidence' AS evidence_status
+ FROM Review_Topic_Evidence e JOIN Fact_Reviews r USING(review_key)
+ JOIN Dim_Vehicle v USING(vehicle_key) JOIN Source_Registry s USING(source_key);
+CREATE TABLE Scenario_Calibration (
+ calibration_id TEXT PRIMARY KEY,
+ accident_key INTEGER NOT NULL REFERENCES Fact_Accidents,
+ fatal_count INTEGER NOT NULL, nonfatal_count INTEGER NOT NULL,
+ fatal_probability REAL NOT NULL, method TEXT NOT NULL
+);

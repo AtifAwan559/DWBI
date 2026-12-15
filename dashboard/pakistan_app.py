@@ -20,6 +20,7 @@ PAGES = [
     "Owner reviews",
     "Market & safety context",
     "Sources & quality",
+    "Synthetic safety scenarios",
 ]
 COLORS = ["#137c66", "#2563a8", "#d99432", "#975db3", "#d65d5d", "#62837b"]
 
@@ -503,6 +504,35 @@ def sources_quality():
         )
 
 
+def synthetic_scenarios():
+    st.warning("SYNTHETIC DEMONSTRATION — These are generated scenarios, not actual crashes. No model safety ranking or causal conclusion is supported.")
+    st.caption("Real historical Pakistan listing profiles and advertised features are referenced. Fatal/nonfatal scenario outcomes are sampled using the latest internally consistent PBS national accident mix. Faults and vehicle links remain arbitrary and independent; these are not estimated vehicle risks. Missing features mean unknown, not absent.")
+    basis = q.query("SELECT c.*,a.fiscal_year,a.source_key FROM Scenario_Calibration c JOIN vw_accidents a USING(accident_key)")
+    st.subheader("Observed basis for the simulation")
+    table(basis, "scenario_calibration")
+    st.caption("Only fatal/nonfatal proportions are calibrated. The inconsistent 2022–23 source total is excluded. No minor/serious injury split is invented.")
+    with st.expander("Real owner-review topic evidence"):
+        st.caption("Keyword matches include praise, complaints and negation. These are topic mentions, not verified defects. They are not used as crash probabilities or matched to individual crash scenarios.")
+        table(q.query("SELECT * FROM vw_review_topic_evidence ORDER BY review_key,topic"), "owner_review_topic_evidence")
+    frame = q.query("SELECT * FROM vw_synthetic_vehicle_safety ORDER BY scenario_id")
+    faults = st.multiselect("Simulated mechanical fault", sorted(frame.mechanical_fault.unique()))
+    if faults:
+        frame = frame[frame.mechanical_fault.isin(faults)]
+    metrics([
+        ("Synthetic scenarios", fmt(len(frame))),
+        ("Referenced listing profiles", fmt(frame.listing_key.nunique())),
+        ("Median reference asking price (PKR)", fmt(frame.reference_asking_price_pkr.median())),
+    ])
+    if frame.empty:
+        st.info("No scenarios match these filters.")
+        return
+    counts = frame.groupby(["mechanical_fault", "severity"]).size().reset_index(name="scenarios")
+    chart(px.bar(counts, x="mechanical_fault", y="scenarios", color="severity",
+                 title="Generated outcomes by assigned fault — synthetic only"))
+    st.caption("Price describes the historical market profile, not accident damage, insurance loss or the value of an actual crashed vehicle.")
+    table(frame, "SYNTHETIC_vehicle_safety_scenarios")
+
+
 def main():
     st.set_page_config(
         page_title="Pakistan Automotive Intelligence", page_icon="🇵🇰", layout="wide"
@@ -540,6 +570,7 @@ def main():
                 reviews,
                 context,
                 sources_quality,
+                synthetic_scenarios,
             ],
         )
     )[page]()

@@ -71,3 +71,17 @@ Exact snapshot reproduction requires the downloaded files and manifest. Refreshi
 - Safety facts have no model, component, recall-campaign or VIN linkage.
 - PBS, registration, and Rescue reporting periods are not interchangeable. No unsupported per-vehicle accident risk metric is exposed.
 - Several source reuse licenses are unspecified. Downloading them does not establish redistribution rights; retain provenance and attribution.
+
+## Synthetic vehicle-safety teaching layer
+
+Problem statement: Develop a Pakistan automotive data warehouse integrating vehicle market information and road accident data, supplemented with explicitly labelled synthetic scenarios to demonstrate analysis of vehicle characteristics, estimated prices, mechanical faults and accident severity.
+
+`Listing_Features` preserves Feature_1–Feature_16 values from the real source listings. These are seller-advertised claims, not verified equipment specifications. Missing features are unknown, never a verified absence.
+
+`Synthetic_Crash_Scenarios` contains 10,000 reproducible scenarios referencing real priced listing profiles. Version `pbs-severity-v2`, seed 20261215, samples profiles and five fault categories independently and uniformly. Severity is now Fatal or Nonfatal, sampled using the latest internally consistent canonical Pakistan national accident record: PBS FY2021–22, 4,331 fatal and 5,659 nonfatal out of 9,990 reported crashes. The implied fatal share is about 43.35% of those reported crashes, NOT the probability that a vehicle crashes. FY2022–23 is excluded from calibration because its component counts do not equal its published total. `Scenario_Calibration` preserves the source accident key, counts, probability and method. No unsupported minor/serious injury split is generated. This aggregate all-cause distribution is a teaching baseline, not an estimate specific to mechanical-fault accidents.
+
+`Review_Topic_Evidence` and `vw_review_topic_evidence` extract braking, tyre, steering, engine and safety-equipment mentions from real Pakistan owner reviews. Each match retains its review key, original sentence, vehicle description, source row and source URL. Simple keyword extraction includes positive, negative and negated mentions; sentiment and truth are unknown. This is qualitative evidence for inspecting reported experiences, not a defect-rate dataset. Reviews do not set fault probabilities or link real vehicles to crashes. No actual crash date, location or victim is invented. Repeated profiles represent scenarios, not repeated real crashes.
+
+`vw_synthetic_vehicle_safety` joins those scenarios to real make/model/year, mileage, fuel, transmission, engine capacity, historical asking price and advertised features. It retains source keys and explicit field provenance. The reference price is neither a transaction price nor a crashed vehicle valuation. The dashboard exposes this view only in **Synthetic safety scenarios**, with labelled downloads. Official accident views, real fact counts and national KPIs exclude it. This supports warehouse joins, filters and demonstration queries, not causal claims, safety rankings or validated predictive models.
+
+Rebuild: `.venv/bin/python -m pakistan.run --offline`. Exports include `Synthetic_Crash_Scenarios.csv`, `Listing_Features.csv` and `vw_synthetic_vehicle_safety.csv`. Run `.venv/bin/python -m pakistan.bundle` to refresh the distributable snapshot.
