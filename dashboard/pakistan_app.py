@@ -15,6 +15,7 @@ PAGES = [
     "Overview",
     "Vehicle market",
     "Used-car listings",
+    "Rawalpindi crash causes",
     "Road safety",
     "Regional context",
     "Owner reviews",
@@ -250,6 +251,48 @@ def used_listings():
         ],
         "listings_filtered",
     )
+
+
+def rawalpindi_calls():
+    from pakistan.rawalpindi import VEHICLES
+
+    st.caption("Rawalpindi district · January 2020 to July 2023. Each emergency number and call timestamp pair counts once. The 2023 data cover seven months.")
+    calls = q.query("SELECT * FROM vw_rawalpindi_calls")
+    a, b, c = st.columns(3)
+    year = a.selectbox("Year", ["All", *sorted(calls.year.unique())])
+    cause = b.selectbox("Reported cause", ["All", *sorted(calls.cause.unique())])
+    vehicle = c.selectbox("Vehicle involved", ["All", *VEHICLES.values()])
+    if year != "All":
+        calls = calls[calls.year == year]
+    if cause != "All":
+        calls = calls[calls.cause == cause]
+    if vehicle != "All":
+        calls = calls[calls[vehicle.lower()] > 0]
+    metrics([("Emergency calls", fmt(len(calls))), ("Patient records", fmt(calls.patient_rows.sum())),
+             ("Calls involving cars", fmt((calls.cars > 0).sum())),
+             ("Calls with a fatal record", fmt(calls.any_fatal.sum()))])
+    st.caption("A call can involve several vehicle types. The records do not identify which vehicle had a fault or its make and model. A single fatal record flags the whole call.")
+    if calls.empty:
+        st.info("No calls match this selection.")
+        return
+    left, right = st.columns(2)
+    with left:
+        counts = calls.groupby("cause").size().reset_index(name="Calls").sort_values("Calls")
+        chart(px.bar(counts, x="Calls", y="cause", orientation="h", text_auto=True,
+                     title="Reported causes", labels={"cause": ""}))
+    with right:
+        months = calls.groupby("period_key").size().reset_index(name="Calls")
+        chart(px.line(months, x="period_key", y="Calls", markers=True,
+                      title="Calls by month", labels={"period_key": "Month"}))
+    st.subheader("Patient outcomes")
+    patients = q.query("""SELECT emergency_number,call_time,injury_type,patient_status
+                           FROM Fact_Rawalpindi""").merge(
+        calls[["emergency_number","call_time"]], validate="many_to_one")
+    table(patients.groupby(["injury_type","patient_status"], dropna=False).size()
+          .reset_index(name="Patient rows").sort_values("Patient rows", ascending=False),
+          "rawalpindi_patient_outcomes")
+    st.subheader("Emergency call details")
+    table(calls, "rawalpindi_calls")
 
 
 def road_safety():
@@ -565,6 +608,7 @@ def main():
                 overview,
                 vehicle_market,
                 used_listings,
+                rawalpindi_calls,
                 road_safety,
                 regional_context,
                 reviews,

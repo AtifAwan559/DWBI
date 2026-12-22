@@ -37,7 +37,7 @@ def download(refresh=False):
     )
     manifest = []
     for source in SOURCES:
-        suffix = {"ckan": "json", "pdf": "pdf", "html": "html", "xlsx": "xlsx"}[
+        suffix = {"zip": "zip", "ckan": "json", "pdf": "pdf", "html": "html", "xlsx": "xlsx"}[
             source["kind"]
         ]
         path = RAW / f"{source['id']}.{suffix}"
@@ -75,6 +75,11 @@ def download(refresh=False):
             count = len(records)
         else:
             payload = get(source["url"]).content
+            if source["kind"] == "zip":
+                from pakistan.rawalpindi import records
+                count = sum(1 for _ in records(payload))
+                if not count:
+                    raise ValueError("Empty Rawalpindi archive")
             if source["kind"] == "pdf" and not payload.startswith(b"%PDF"):
                 raise ValueError("Expected PDF")
         temp = path.with_suffix(path.suffix + ".tmp")

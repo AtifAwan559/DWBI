@@ -174,6 +174,17 @@ class TestPakistanWarehouse(unittest.TestCase):
 
 @unittest.skipUnless(b.DB.exists(), "Pakistan warehouse not built")
 class TestPakistanDashboard(unittest.TestCase):
+    def test_rawalpindi_call_filters(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_file(str(b.ROOT / "dashboard/app.py"), default_timeout=45).run()
+        app.sidebar.radio[0].set_value("Rawalpindi crash causes").run()
+        self.assertEqual([m.value for m in app.metric[:2]], ["40,561", "46,187"])
+        app.selectbox[1].set_value("Tyre Burst").run()
+        self.assertEqual([m.value for m in app.metric], ["351", "481", "83", "6"])
+        app.selectbox[2].set_value("Cars").run()
+        self.assertEqual([m.value for m in app.metric[:2]], ["83", "117"])
+        self.assertEqual(app.dataframe[0].value["Patient rows"].sum(), 117)
+
     def test_all_workspaces_and_empty_safety_filter(self):
         from streamlit.testing.v1 import AppTest
         from dashboard.pakistan_app import PAGES

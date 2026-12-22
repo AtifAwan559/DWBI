@@ -6,7 +6,7 @@
     "url": "https://opendata.com.pk/dataset/d6214527-3fbe-44f8-b36e-1683009fe189/resource/de7c7e5e-04f9-45fb-97c9-6903cf8c0fb4/download/pama.xlsx",
     "publisher_url": "https://pama.org.pk/",
     "license": "Creative Commons Attribution",
-    "notes": "This dataset contains monthly and annual data on vehicle production and sales in Pakistan, sourced from the Pakistan Automotive Manufacturers Association (PAMA). Covering the period from July\u202f2007 to June\u202f2024 (and earlier in on-site archives), it includes breakdowns for various vehicle categories\u2014passenger cars, trucks, buses, jeeps/pick\u2011ups, motorcycles, and three\u2011wheelers. The data encompasses both production volumes and domestic sales figures, enabling analysis of automotive industry trends, market performance, and the impact of economic policies. It is regularly updated by PAMA as the central statistical authority for Pakistan\u2019s auto sector",
+    "notes": "This dataset contains monthly and annual data on vehicle production and sales in Pakistan, sourced from the Pakistan Automotive Manufacturers Association (PAMA). Covering the period from July 2007 to June 2024 (and earlier in on-site archives), it includes breakdowns for various vehicle categories—passenger cars, trucks, buses, jeeps/pick‑ups, motorcycles, and three‑wheelers. The data encompasses both production volumes and domestic sales figures, enabling analysis of automotive industry trends, market performance, and the impact of economic policies. It is regularly updated by PAMA as the central statistical authority for Pakistan’s auto sector",
     "page": "https://opendata.com.pk/dataset/pama",
     "kind": "ckan"
   },
@@ -100,5 +100,14 @@
     "page": "https://pama.org.pk/monthly-production-sales-of-vehicles/",
     "license": "Official public download; no explicit reuse license verified",
     "notes": "Primary workbook supersedes republished PAMA CKAN table for analytical facts."
+  },
+  {
+    "id": "rawalpindi-rta",
+    "kind": "zip",
+    "title": "Rawalpindi road traffic accident records 2020–July 2023",
+    "page": "https://www.kaggle.com/datasets/irakozekelly/road-traffic-accident-dataset-pakistan",
+    "url": "https://www.kaggle.com/api/v1/datasets/download/irakozekelly/road-traffic-accident-dataset-pakistan",
+    "license": "Kaggle mirror, reuse license unverified",
+    "notes": "Patient rows grouped by emergency number and call timestamp."
   }
 ]

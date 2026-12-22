@@ -26,6 +26,7 @@ LISTING_SOURCES = [
     "cars-with-various-details-of-a-vehicle-from-entire-pakistan-region",
 ]
 FACTS = [
+    "Fact_Rawalpindi",
     "Fact_Market",
     "Fact_Listings",
     "Fact_Reviews",
@@ -636,6 +637,7 @@ def validate(conn):
         "duplicate_market_grains": 0,
         "market_subtotal_checks": len(controls),
         "counts": counts,
+        "rawalpindi_calls": conn.execute("SELECT COUNT(*) FROM vw_rawalpindi_calls").fetchone()[0],
         "canonical_accident_rows": conn.execute(
             "SELECT COUNT(*) FROM vw_accidents"
         ).fetchone()[0],
@@ -693,6 +695,9 @@ def build(target=DB):
 
         from pakistan.evidence import extract
 
+        from pakistan import rawalpindi
+
+        rawalpindi.load(loader, RAW / "rawalpindi-rta.zip")
         extract(conn)
         scenarios = generate(conn)
         report = validate(conn)

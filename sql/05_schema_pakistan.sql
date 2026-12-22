@@ -144,3 +144,23 @@ CREATE TABLE Scenario_Calibration (
  fatal_count INTEGER NOT NULL, nonfatal_count INTEGER NOT NULL,
  fatal_probability REAL NOT NULL, method TEXT NOT NULL
 );
+
+CREATE TABLE Fact_Rawalpindi (
+ source_row INTEGER PRIMARY KEY, source_key TEXT NOT NULL REFERENCES Source_Registry,
+ period_key TEXT NOT NULL REFERENCES Dim_Period,
+ emergency_number TEXT NOT NULL, year INTEGER, month INTEGER, day_of_month INTEGER,
+ weekday TEXT, weekday_type TEXT, time_band TEXT, season TEXT, light TEXT,
+ call_time TEXT NOT NULL, weather TEXT, reported_patients INTEGER, gender TEXT,
+ age_range TEXT, response_time REAL, education TEXT, accident_class TEXT NOT NULL,
+ injury_type TEXT, cause TEXT NOT NULL, patient_status TEXT,
+ bicycles INTEGER, bikes INTEGER, buses INTEGER, cars INTEGER, carts INTEGER,
+ rickshaws INTEGER, tractors INTEGER, trains INTEGER, trucks INTEGER, vans INTEGER, other INTEGER
+);
+CREATE INDEX rawalpindi_call ON Fact_Rawalpindi(emergency_number,call_time);
+CREATE VIEW vw_rawalpindi_calls AS
+ SELECT f.source_row,f.emergency_number,f.call_time,f.period_key,f.year,f.month,f.weather,f.light,f.cause,f.bicycles,f.bikes,f.buses,f.cars,f.carts,f.rickshaws,f.tractors,f.trains,f.trucks,f.vans,f.other,g.patient_rows,g.any_fatal
+ FROM Fact_Rawalpindi f JOIN (
+    SELECT MIN(source_row) source_row, COUNT(*) patient_rows,
+           MAX(accident_class='Fatal') any_fatal
+    FROM Fact_Rawalpindi GROUP BY emergency_number,call_time
+ ) g USING(source_row);

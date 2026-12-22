@@ -59,7 +59,8 @@ The familiar `python etl/run_etl.py` and `python powerbi/export_powerbi_data.py`
 | Fact_Registrations | 460 | Geography level × vehicle category; Punjab stock up to 2021 |
 | Fact_District_Indicators | 280 | District × year × published indicator; 2011 and 2019 |
 | Fact_Rescue_Snapshot | 37 | District × cumulative reporting window |
-| **Total fact rows** | **60,978** | Includes source editions of accident records, not unique incidents |
+| Rawalpindi patient records | 46,187 | 40,561 grouped emergency calls |
+| **Total fact rows** | **107,165** | Includes source editions of accident records, not unique incidents |
 
 Raw listing downloads contain 44,446 rows; 6,031 exact repeated-content rows are excluded. Records without asking prices remain present with NULL prices. Source record counts must not be confused with accident counts or vehicle sales volumes.
 
@@ -128,3 +129,5 @@ The **Synthetic safety scenarios** dashboard workspace connects real Pakistan li
 Dataset: `data/pakistan/exports/vw_synthetic_vehicle_safety.csv`. Rebuild with `python -m pakistan.run --offline`; refresh the downloadable archive with `python -m pakistan.bundle`.
 
 Scenario severity now uses the internally consistent PBS FY2021–22 fatal/nonfatal mix, with a source-linked calibration table. Owner-review topic excerpts are also available for inspection. Mechanical faults and vehicle–crash links remain simulated; this is historical decision support, not a real-time crash feed.
+
+Open **Rawalpindi crash causes** for the [Rawalpindi records](https://www.kaggle.com/datasets/irakozekelly/road-traffic-accident-dataset-pakistan). Run `python -m pakistan.run` once to fetch the new archive before using offline mode.

@@ -13,7 +13,7 @@ class ScenarioTests(unittest.TestCase):
             self.assertEqual(c.execute('PRAGMA foreign_key_check').fetchall(), [])
             self.assertGreater(c.execute('SELECT COUNT(*) FROM Listing_Features').fetchone()[0], 0)
             self.assertEqual(c.execute('SELECT COUNT(*) FROM vw_accidents').fetchone()[0], 86)
-            self.assertEqual(c.execute('SELECT fact_rows FROM ETL_Execution_Log').fetchone()[0], 60978)
+            self.assertEqual(c.execute('SELECT fact_rows FROM ETL_Execution_Log').fetchone()[0], 107165)
             self.assertEqual(c.execute('SELECT COUNT(*) FROM vw_synthetic_vehicle_safety WHERE reference_asking_price_pkr IS NULL OR generation_method IS NULL').fetchone()[0], 0)
 
     def test_observed_calibration_and_traceable_reviews(self):

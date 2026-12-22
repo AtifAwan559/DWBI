@@ -85,3 +85,7 @@ Problem statement: Develop a Pakistan automotive data warehouse integrating vehi
 `vw_synthetic_vehicle_safety` joins those scenarios to real make/model/year, mileage, fuel, transmission, engine capacity, historical asking price and advertised features. It retains source keys and explicit field provenance. The reference price is neither a transaction price nor a crashed vehicle valuation. The dashboard exposes this view only in **Synthetic safety scenarios**, with labelled downloads. Official accident views, real fact counts and national KPIs exclude it. This supports warehouse joins, filters and demonstration queries, not causal claims, safety rankings or validated predictive models.
 
 Rebuild: `.venv/bin/python -m pakistan.run --offline`. Exports include `Synthetic_Crash_Scenarios.csv`, `Listing_Features.csv` and `vw_synthetic_vehicle_safety.csv`. Run `.venv/bin/python -m pakistan.bundle` to refresh the distributable snapshot.
+
+## Rawalpindi crash causes
+
+Fact_Rawalpindi preserves each patient row and links to the source and calendar month. The vw_rawalpindi_calls view groups by emergency number and call timestamp, using the first row for call attributes. This is a proxy for distinct calls. Any fatal label flags the call, including 140 mixed-label groups. Counts by vehicle type overlap. The 2023 data end in July. Keep these local records separate from national totals and simulated vehicle profiles. The file identifies vehicle categories only.

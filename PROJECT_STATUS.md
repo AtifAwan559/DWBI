@@ -4,14 +4,14 @@ The Pakistan project is now the default ETL and dashboard. The US/NHTSA code is 
 
 ## Installed results
 
-- Downloaded resources: 10, with complete pagination and SHA-256 verification.
-- Fact rows: 60,978 across seven fact tables.
+- Downloaded resources: 11, with complete pagination and SHA-256 verification.
+- Fact rows: 107,165 across eight fact tables.
 - Canonical accident region/period records: 86; source editions remain available separately.
 - PAMA category subtotal checks passed: 2,016.
 - Foreign-key orphans: 0. Duplicate market business grains: 0. SQLite integrity: ok.
 - Full table/view CSV exports: 19, with row counts and checksums.
-- Dashboard: nine workspaces; automated interaction tests passed. Overview checked in a live browser; health endpoint returned ok.
-- Test suite: 62 tests run successfully; one legacy US live-database class skipped because the US database is not installed.
+- Dashboard: ten workspaces; automated interaction tests passed. Overview checked in a live browser; health endpoint returned ok.
+- Test suite: 63 tests run; one legacy US live-database class skipped because the US database is not installed.
 
 ## Known limits
 

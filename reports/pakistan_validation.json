@@ -4,6 +4,7 @@
   "duplicate_market_grains": 0,
   "market_subtotal_checks": 2016,
   "counts": {
+    "Fact_Rawalpindi": 46187,
     "Fact_Market": 18840,
     "Fact_Listings": 38415,
     "Fact_Reviews": 2808,
@@ -12,6 +13,7 @@
     "Fact_District_Indicators": 280,
     "Fact_Rescue_Snapshot": 37
   },
+  "rawalpindi_calls": 40561,
   "canonical_accident_rows": 86,
   "issues_by_type": {
     "duplicate_listing_content": 6031,
